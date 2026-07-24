@@ -1,8 +1,8 @@
 # Geometric + Transport Tortuosity from SEM Images
 
-Python tool that computes **both geometric and transport tortuosity** of the pore network visible in a 2-D SEM (or optical) micrograph.
+Python tool that computes **both geometric and transport tortuosity of the pore network visible in a 2-D SEM (or optical) image.
 
-The pre-processing pipeline deliberately follows the same OpenCV-based computer-vision style used in:
+The preprocessing pipeline deliberately follows the same OpenCV based computer-vision style used in:
 
 - [grain-watershed](https://github.com/mehDN/grain-watershed) repository  
 - Mehdi Nourazar, *Computational Materials Science* **262**, 114388 (2026)  
