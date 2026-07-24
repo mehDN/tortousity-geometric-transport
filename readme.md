@@ -209,7 +209,26 @@ The transport values produced by this script follow the identical mathematical d
 
 ## 10. Citation
 
-When using this code or the underlying computer-vision methodology please cite:
+When using this code please cite **this repository** and, for the underlying computer-vision methodology, the papers below.
+
+### Software / repository
+
+```bibtex
+@software{Nourazar2026TortousityGeotrans,
+  author  = {Nourazar, Mehdi},
+  title   = {tortousity-geometric-transport: Geometric and transport tortuosity from {SEM} images},
+  year    = {2026},
+  url     = {https://github.com/mehDN/tortousity-geometric-transport},
+  note    = {GitHub repository}
+}
+```
+
+Plain-text form:
+
+> Mehdi Nourazar. *tortousity-geometric-transport: Geometric and transport tortuosity from SEM images* (2026).  
+> https://github.com/mehDN/tortousity-geometric-transport
+
+### Methodological references
 
 ```bibtex
 @article{Nourazar2026CarbonTrapping,
