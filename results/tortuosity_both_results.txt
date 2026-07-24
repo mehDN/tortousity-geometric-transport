@@ -1,0 +1,24 @@
+Geometric + Transport Tortuosity Results
+========================================
+Image               : sem.png
+Pre-processing      : OpenCV Gaussian + Otsu + morphology
+Geometric method    : multi-start geodesic (skimage)
+Transport method    : finite-difference Laplace solver
+Transport definition: τ = ε / D_eff   (D0 = 1)
+
+Direction           : vertical
+  Polarity          : normal
+  Porosity          : 0.470238
+  Effective por.    : 0.386290
+  Geometric τ       : nan
+  Transport τ       : 7.541027
+  N geo paths       : 0
+
+Direction           : horizontal
+  Polarity          : normal
+  Porosity          : 0.470238
+  Effective por.    : 0.386290
+  Geometric τ       : 1.331679
+  Transport τ       : 3.894962
+  N geo paths       : 25
+
