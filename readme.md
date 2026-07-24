@@ -2,7 +2,7 @@
 
 Python tool that computes **both geometric and transport tortuosity of the pore network visible in a 2-D SEM (or optical) image.
 
-The preprocessing pipeline deliberately follows the same OpenCV based computer-vision style used in:
+The preprocessing pipeline deliberately follows the same OpenCV based computer vision style used in:
 
 - [grain-watershed](https://github.com/mehDN/grain-watershed) repository  
 - Mehdi Nourazar, *Computational Materials Science* **262**, 114388 (2026)  
@@ -22,7 +22,7 @@ Main script: `tort_geotrans.py`
 \tau_{\rm geo} = \frac{\langle L_{\rm geodesic}\rangle}{L_{\rm Euclidean}}
 \]
 
-Average length of the shortest continuous path that stays inside the pore phase, divided by the straight-line distance between opposite boundaries of the image.
+Average length of the shortest continuous path that stays inside the pore phase, divided by the straight line distance between opposite boundaries of the image.
 
 ### Transport (diffusive) tortuosity
 
@@ -31,7 +31,7 @@ Average length of the shortest continuous path that stays inside the pore phase,
 \]
 
 (with bulk diffusivity \(D_0 = 1\)).  
-\(D_{\rm eff}\) is obtained by solving the steady-state diffusion (Laplace) equation on the pore voxels with a finite-difference method.  
+\(D_{\rm eff}\) is obtained by solving the steady state diffusion (Laplace) equation on the pore voxels with a finite-difference method.  
 This is **exactly the same definition** used by PoreSpy’s `tortuosity_fd`.
 
 In almost all porous materials one observes:
