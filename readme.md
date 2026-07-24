@@ -55,7 +55,7 @@ because transport tortuosity also accounts for constrictions and flux-weighted p
 | 5 | Morphological opening + closing + hole filling + small-object removal | Direct analogue of the cleaning steps before watershed |
 | 6 | **Geometric tortuosity** – multi-start geodesic search (`skimage.graph.route_through_array`) | – |
 | 7 | **Transport tortuosity** – sparse finite-difference solution of \(\nabla\cdot(\nabla c)=0\) | Dirichlet BCs on opposite faces; only percolating component retained |
-| 8 | Annotated visualisation + concentration field | Gold pore outlines / path / \(\tau\) labels; colour-mapped concentration field image written to results |
+| 8 | Annotated visualisation + concentration field | Gold pore outlines / path / \(\tau\) labels; colour mapped concentration field image written to results |
 
 The code automatically tests both threshold polarities and retains the one that yields continuous (percolating) pathways.
 
@@ -209,7 +209,7 @@ The transport values produced by this script follow the identical mathematical d
 
 ## 10. Citation
 
-When using this code please cite **this repository** and, for the underlying computer-vision methodology, the papers below.
+When using this code please cite **this repository** and, for the underlying computer vision methodology, the papers below.
 
 ### Software / repository
 
