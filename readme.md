@@ -55,7 +55,7 @@ because transport tortuosity also accounts for constrictions and flux-weighted p
 | 5 | Morphological opening + closing + hole filling + small-object removal | Direct analogue of the cleaning steps before watershed |
 | 6 | **Geometric tortuosity** – multi-start geodesic search (`skimage.graph.route_through_array`) | – |
 | 7 | **Transport tortuosity** – sparse finite-difference solution of \(\nabla\cdot(\nabla c)=0\) | Dirichlet BCs on opposite faces; only percolating component retained |
-| 8 | Annotated visualisation + concentration field | Original image with gold pore outlines, path, and \(\tau\) labels |
+| 8 | Annotated visualisation + concentration field | Gold pore outlines / path / \(\tau\) labels; colour-mapped concentration field image written to results |
 
 The code automatically tests both threshold polarities and retains the one that yields continuous (percolating) pathways.
 
@@ -171,7 +171,8 @@ Directions           : both
 |------|---------|
 | `pore_mask_v.png` / `pore_mask_h.png` | Binary pore mask (255 = pore, 0 = solid) |
 | `tortuosity_annotated_v.png` / `tortuosity_annotated_h.png` | Original image with gold pore outlines, geodesic path, and \(\tau_{\rm geo}\) / \(\tau_{\rm trans}\) / \(\varepsilon\) labels |
-| `concentration_v.png` / `concentration_h.png` | Steady-state concentration field from the diffusion solve |
+| `concentration_v.png` / `concentration_h.png` | Colour-mapped steady-state concentration field on the pore phase (turbo colormap; solid = original SEM; gold labels) |
+| `concentration_raw_v.png` / `concentration_raw_h.png` | Grayscale raw concentration map (0–255) for quantitative reuse |
 | `tortuosity_both_results.txt` | Full numeric summary |
 
 ---
@@ -200,6 +201,7 @@ The transport values produced by this script follow the identical mathematical d
 | `geometric_tortuosity()` | Multi-start geodesic path search → \(\tau_{\rm geo}\) |
 | `transport_tortuosity()` | Sparse finite-difference Laplace solver → \(\tau_{\rm trans}\) |
 | `annotate()` | Gold pore contours + geodesic path + numeric labels on the original image |
+| `visualise_concentration()` | Colour-mapped concentration field image (turbo) + gold labels |
 | `analyse()` | Runs both tortuosities for one polarity / direction |
 | `main()` | CLI, polarity selection, file output |
 

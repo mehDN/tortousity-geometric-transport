@@ -344,6 +344,75 @@ def annotate(image_bgr, pore_mask, example_path, tau_geo, tau_trans, porosity,
     return vis
 
 
+def visualise_concentration(image_bgr, conc, direction="", tau_trans=None,
+                            porosity=None):
+    """
+    Build a colour-mapped concentration-field image for the results folder.
+
+    Pore voxels are coloured by the steady-state concentration (turbo colormap:
+    high c near inlet → low c near outlet). Solid is kept as the original SEM
+    microstructure so the geometry stays readable. Gold labels match annotate().
+    """
+    if conc is None:
+        return None
+
+    h, w = conc.shape
+    valid = np.isfinite(conc)
+    if not np.any(valid):
+        return None
+
+    # Normalise concentration on pores only → 0…255 for applyColorMap
+    c = conc.copy()
+    c_valid = c[valid]
+    c_min, c_max = float(c_valid.min()), float(c_valid.max())
+    if c_max - c_min < 1e-12:
+        c_norm = np.zeros((h, w), dtype=np.uint8)
+    else:
+        c_scaled = np.zeros((h, w), dtype=np.float64)
+        c_scaled[valid] = (c[valid] - c_min) / (c_max - c_min)
+        c_norm = (np.clip(c_scaled, 0.0, 1.0) * 255).astype(np.uint8)
+
+    # Turbo (or Jet fallback) colour map on the pore phase
+    cmap_flag = getattr(cv2, "COLORMAP_TURBO", cv2.COLORMAP_JET)
+    heat = cv2.applyColorMap(c_norm, cmap_flag)
+
+    # Base = original image; replace pore pixels with the colour map
+    vis = image_bgr.copy()
+    if vis.ndim == 2:
+        vis = cv2.cvtColor(vis, cv2.COLOR_GRAY2BGR)
+    vis[valid] = heat[valid]
+
+    # Subtle blend so the underlying SEM texture remains slightly visible
+    blended = cv2.addWeighted(vis, 0.82, image_bgr if image_bgr.ndim == 3
+                              else cv2.cvtColor(image_bgr, cv2.COLOR_GRAY2BGR),
+                              0.18, 0)
+    # Keep solid phase purely as original (no false colour bleeding)
+    solid = ~valid
+    base = image_bgr if image_bgr.ndim == 3 else cv2.cvtColor(image_bgr, cv2.COLOR_GRAY2BGR)
+    blended[solid] = base[solid]
+    vis = blended
+
+    color = ANNOT_COLOR_BGR
+    y = 18
+
+    def put(txt):
+        nonlocal y
+        cv2.putText(vis, txt, (6, y), cv2.FONT_HERSHEY_SIMPLEX,
+                    0.45, color, 1, cv2.LINE_AA)
+        y += 16
+
+    put(f"concentration field  ({direction})")
+    put(f"c: high (inlet) -> low (outlet)")
+    if porosity is not None and not np.isnan(porosity):
+        put(f"eps  = {porosity*100:.1f}%")
+    if tau_trans is not None and not np.isnan(tau_trans):
+        put(f"tau_trans = {tau_trans:.3f}")
+    else:
+        put("tau_trans = N/A")
+
+    return vis
+
+
 # ---------------------------------------------------------------------------
 # Main analysis for one polarity
 # ---------------------------------------------------------------------------
@@ -446,13 +515,22 @@ def main():
         cv2.imwrite(os.path.join(args.output_dir,
                                  f"tortuosity_annotated_{suffix}.png"), vis)
 
-        if best["conc"] is not None:
-            # Normalise concentration for visualisation
-            c = best["conc"].copy()
-            c = np.nan_to_num(c, nan=0.0)
-            c_norm = (c * 255).astype(np.uint8)
+        # Concentration field image (colour-mapped, part of the result set)
+        conc_vis = visualise_concentration(
+            color, best["conc"], direction=direction,
+            tau_trans=best["tau_trans"], porosity=best["por_eff"]
+        )
+        if conc_vis is not None:
             cv2.imwrite(os.path.join(args.output_dir,
-                                     f"concentration_{suffix}.png"), c_norm)
+                                     f"concentration_{suffix}.png"), conc_vis)
+            # Also keep a raw grayscale float map for quantitative reuse
+            c_raw = best["conc"].copy()
+            c_raw = np.nan_to_num(c_raw, nan=0.0)
+            c_gray = (np.clip(c_raw, 0.0, 1.0) * 255).astype(np.uint8)
+            cv2.imwrite(os.path.join(args.output_dir,
+                                     f"concentration_raw_{suffix}.png"), c_gray)
+        else:
+            print(f"  (no concentration field for {direction})")
 
     # Summary file
     summary = os.path.join(args.output_dir, "tortuosity_both_results.txt")
@@ -477,7 +555,8 @@ def main():
     print("Outputs written to:", os.path.abspath(args.output_dir))
     print("  pore_mask_*.png")
     print("  tortuosity_annotated_*.png")
-    print("  concentration_*.png   (transport concentration field)")
+    print("  concentration_*.png       (colour-mapped concentration field)")
+    print("  concentration_raw_*.png   (grayscale raw concentration map)")
     print("  tortuosity_both_results.txt")
     print("=" * 68)
 
