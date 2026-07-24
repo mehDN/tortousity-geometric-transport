@@ -177,22 +177,7 @@ Directions           : both
 
 ---
 
-## 8. Comparison with PoreSpy
-
-| Feature | This code | PoreSpy `tortuosity_fd` |
-|---------|-----------|-------------------------|
-| Geometric tortuosity | Yes | No |
-| Transport tortuosity | Yes (pure SciPy FD) | Yes (OpenPNM) |
-| Pre-processing style | OpenCV / grain-watershed | User-supplied binary |
-| Dependencies | OpenCV, scikit-image, SciPy | PoreSpy + OpenPNM |
-| Visualisation of path | Yes (gold contour + path overlay) | Concentration field only |
-| Suitable for small SEM crops | Excellent | Possible but heavier |
-
-The transport values produced by this script follow the identical mathematical definition used by PoreSpy (\(\tau = \varepsilon / D_{\rm eff}\)).
-
----
-
-## 9. Code structure (main functions)
+## 8. Code structure (main functions)
 
 | Function | Purpose |
 |----------|---------|
@@ -207,7 +192,7 @@ The transport values produced by this script follow the identical mathematical d
 
 ---
 
-## 10. Citation
+## 9. Citation
 
 When using this code please cite **this repository** and, for the underlying computer vision methodology, the papers below.
 
