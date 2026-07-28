@@ -1,4 +1,4 @@
-# Geometric + Transport Tortuosity from SEM Images
+# Geometric + Transport Tortuosity from SEM Images 
 
 Python tool that computes **both geometric and transport tortuosity of the pore network visible in a 2-D SEM (or optical) image.
 
